@@ -1,0 +1,12 @@
+{
+  "id": "./",
+  "name": "Fat Finger Fighter",
+  "short_name": "FFF",
+  "start_url": "./?lan=1",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#080d16",
+  "theme_color": "#101725"
+}

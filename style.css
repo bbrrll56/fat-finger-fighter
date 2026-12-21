@@ -1,0 +1,34 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f4efe4; background: #080d16; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; left: 0; top: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#game-shell { flex: 1; min-width: 0; min-height: 0; width: 100%; position: relative; overflow: hidden; background: #080d16; }
+#unity-canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; width: 100%; height: 100%; outline: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.cover { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at center, #233349, #101725 70%); z-index: 2; text-align: center; padding: 20px; }
+.card { width: min(520px, 90vw); }
+.eyebrow { color: #45d5e4; font-size: 12px; letter-spacing: .24em; }
+h1 { margin: 12px 0 24px; line-height: .95; font-size: clamp(30px, 7vw, 62px); letter-spacing: -.035em; }
+h1 span { color: #f0bc55; }
+p { line-height: 1.6; }
+progress { width: 100%; height: 10px; accent-color: #45d5e4; }
+button { border: 1px solid #45d5e4; border-radius: 8px; color: #f4efe4; background: #163347; font: inherit; padding: 12px 24px; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid #f0bc55; outline-offset: 3px; }
+#play, #retry { margin: 18px auto 0; }
+[hidden] { display: none !important; }
+#fullscreen { position: absolute; top: 8px; right: 8px; z-index: 4; background: #101725b0; padding: 3px 11px; font-size: 28px; }
+#rotate { display: none; z-index: 5; }
+.rotate-icon { font-size: 64px; color: #f0bc55; margin: 0; }
+footer { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: 5px 14px; font-size: 11px; color: #9aafc3; }
+#game-shell:fullscreen { width: 100vw; height: 100dvh; }
+@media (pointer: coarse) { footer { display: none; } }
+.touch-device footer { display: none; }
+@media (orientation: portrait) { .touch-device #rotate { display: grid; } }
+@media (orientation: portrait) and (pointer: coarse) { #rotate { display: grid; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+#lan-invite { z-index: 6; }
+#install-help { z-index: 7; }
+#show-invite { position: absolute; top: 8px; right: 66px; z-index: 4; padding: 10px 16px; }
+#lan-qr { margin: auto; width: min(310px, 42vh); background: white; }
+#lan-qr svg { display: block; width: 100%; height: auto; }
+#lan-link { color: #45d5e4; overflow-wrap: anywhere; }
