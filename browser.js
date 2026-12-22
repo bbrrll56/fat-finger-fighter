@@ -1,4 +1,23 @@
 "use strict";
+// Unity stops the whole game when a sound gets a position that is not a number. Drop such values instead.
+(() => {
+  let warned = false;
+  const ok = values => {
+    if (values.every(v => Number.isFinite(v))) return true;
+    if (!warned) { warned = true; console.warn('Dropped an invalid sound value', values); }
+    return false;
+  };
+  if (window.AudioParam) {
+    const value = Object.getOwnPropertyDescriptor(AudioParam.prototype, 'value');
+    if (value && value.set && value.configurable)
+      Object.defineProperty(AudioParam.prototype, 'value', { ...value, set(v) { if (ok([v])) value.set.call(this, v); } });
+  }
+  for (const type of [window.PannerNode, window.AudioListener])
+    for (const name of ['setPosition', 'setOrientation']) {
+      const original = type && type.prototype[name];
+      if (original) type.prototype[name] = function (...values) { if (ok(values)) original.apply(this, values); };
+    }
+})();
 (() => {
   const canvas = document.getElementById("unity-canvas");
   const shell = document.getElementById("game-shell");
