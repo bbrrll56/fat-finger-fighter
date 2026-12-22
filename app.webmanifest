@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Fat Finger Fighter",
   "short_name": "FFF",
-  "start_url": "./?lan=1",
+  "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
