@@ -5,6 +5,8 @@ body { position: fixed; left: 0; top: 0; display: flex; flex-direction: column; 
 #game-shell { flex: 1; min-width: 0; min-height: 0; width: 100%; position: relative; overflow: hidden; background: #080d16; }
 #unity-canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; width: 100%; height: 100%; outline: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .cover { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at center, #233349, #101725 70%); z-index: 2; text-align: center; padding: 20px; }
+#loading { background: #080d16 url(loading.jpg) right 12% / cover no-repeat; justify-items: start; padding-left: 6vw; }
+#loading .card { width: min(520px, 46vw); text-shadow: 0 2px 12px #080d16; }
 .card { width: min(520px, 90vw); }
 .eyebrow { color: #45d5e4; font-size: 12px; letter-spacing: .24em; }
 h1 { margin: 12px 0 24px; line-height: .95; font-size: clamp(30px, 7vw, 62px); letter-spacing: -.035em; }
