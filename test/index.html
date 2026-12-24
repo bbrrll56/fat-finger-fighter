@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101725">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FFF TEST">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="app.webmanifest">
+  <title>[TEST] Fat Finger Fighter</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="description" content="強い武器ほど画面をふさぐ。ロボット対戦アクション。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fat Finger Fighter">
+  <meta property="og:description" content="強い武器ほど画面をふさぐ。ロボット対戦アクション。">
+  <meta property="og:url" content="https://bbrrll56.github.io/fat-finger-fighter/">
+  <meta property="og:image" content="https://bbrrll56.github.io/fat-finger-fighter/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Fat Finger Fighter ゲーム画面"></canvas>
+    <section id="loading" class="cover" aria-live="polite">
+      <div class="card">
+        <p class="eyebrow">POWER HAS A PRICE</p>
+        <h1>FAT FINGER<br><span>FIGHTER</span></h1>
+        <p id="load-status">ゲームを読み込んでいます…</p>
+        <progress id="progress" max="1" value="0" aria-label="読み込み状況"></progress>
+        <button id="play" hidden>タップして開始</button>
+        <button id="retry" hidden>再読み込み</button>
+      </div>
+    </section>
+    <aside id="rotate" class="cover" aria-live="polite"><div class="card"><p class="rotate-icon" aria-hidden="true">↻</p><h2>端末を横にしてください</h2><p>横持ちでプレイできます。</p></div></aside>
+    <section id="lan-invite" class="cover" hidden aria-label="スマホ参加用QRコード">
+      <div class="card"><h2>スマホで読み取って参加</h2><div id="lan-qr"></div><p><a id="lan-link"></a></p><p>同じWi-Fiに接続してください。</p><button id="close-invite">閉じる</button></div>
+    </section>
+    <section id="install-help" class="cover" hidden aria-label="全画面で遊ぶ方法"><div class="card"><h2>アドレスバーなしで遊ぶ</h2><p>iPhoneではSafariの共有メニューから<br>「ホーム画面に追加」を選び、<br>「Webアプリとして開く」をオンにしてください。</p><p>追加したアイコンから開くと、<br>ブラウザのバーなしで遊べます。</p><button id="close-install-help">閉じる</button></div></section>
+    <button id="show-invite" hidden>参加用QR</button>
+    <button id="fullscreen" aria-label="全画面表示" title="全画面表示">⛶</button>
+  </main>
+  <footer><span>移動 WASD / ジャンプ Space（長押しで飛行） / 回避 Shift（長押しでブースト） / 装備 1–5</span><span>スマホは画面のボタンで操作</span></footer>
+  <script>
+    const unityBuild = {
+      loaderUrl: "Build/WebTest.loader.js",
+      config: {
+        dataUrl: "Build/WebTest.data.unityweb",
+        frameworkUrl: "Build/WebTest.framework.js.unityweb",
+        codeUrl: "Build/WebTest.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "FatFingerFighter",
+        productVersion: "0.1.0",
+        matchWebGLToCanvasSize: false,
+        fullscreenElementID: "game-shell"
+      }
+    };
+  </script>
+  <script src="qrcode.js"></script>
+  <script src="rtc.js"></script>
+  <script src="browser.js"></script>
+</body>
+</html>
